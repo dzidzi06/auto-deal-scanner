@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f7fb">
+<meta name="theme-color" content="#0a1020">
 <title>Auto Deal Scanner — Nice</title>
 <style>
 :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#080e1b;color:#eaf0fb;--muted:#91a0b9;--line:#26344c;--panel:#111b2c;--panel2:#0d1626;--blue:#82aaff;--green:#4cdaa0;--amber:#f3c46d;--red:#ff8585}
@@ -13,6 +13,7 @@ main{max-width:1680px;margin:auto;padding:24px}header{display:flex;align-items:c
 .actions{display:flex;gap:9px;flex-wrap:wrap}.action-button{display:inline-flex;align-items:center;border-radius:10px;padding:11px 15px;font-weight:750;background:#1b2a43;color:#d8e5fa;border:1px solid #31445f;font-size:13px}button{border:0;border-radius:10px;padding:11px 15px;font-weight:750;background:var(--blue);color:#081326;cursor:pointer}button.secondary{background:#1b2a43;color:#d8e5fa;border:1px solid #31445f}button:disabled{opacity:.5;cursor:not-allowed}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(140px,1fr));gap:12px;margin:18px 0}.stat{background:linear-gradient(145deg,#142138,#101929);border:1px solid var(--line);border-radius:15px;padding:15px 17px;min-height:92px}.stat .label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:26px;letter-spacing:-.5px;margin-top:7px}.stat small{color:var(--muted);font-size:11px}
 .panel{background:#101a2b;border:1px solid var(--line);border-radius:16px;padding:17px;margin-top:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.panel h2{font-size:16px;margin:0 0 5px}.panel p{margin:4px 0;color:var(--muted);font-size:12px;line-height:1.55}
+.alcopa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:14px 0}.alcopa-lot{background:#0b1525;border:1px solid #30415b;border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:5px}.alcopa-lot b{font-size:12px}.alcopa-lot strong{font-size:19px;color:#f3c46d}.alcopa-lot small{font-size:10px;color:var(--muted)}.warning{background:#302819;border:1px solid #70582c;color:#f6d998;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.55;margin:14px 0}.info{background:#14243a;border:1px solid #2a4567;color:#c7dcff;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.55;margin:12px 0}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.controls input,.controls select,.settings input{background:#0a1322;color:#eaf0fb;border:1px solid #34445e;border-radius:9px;padding:10px 12px;min-width:130px}.controls input[type=search]{flex:1;min-width:220px}.controls select{min-width:150px}
 .settings{display:none;grid-template-columns:minmax(200px,1fr) auto;gap:10px;align-items:end;margin-top:12px;padding:14px;background:#0b1525;border:1px solid #31415b;border-radius:12px}.settings.open{display:grid}.settings label{font-size:11px;color:var(--muted);display:block;margin-bottom:6px}.settings input{width:100%}
 .table-wrap{overflow:auto;border:1px solid #26354e;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:1450px}th,td{padding:10px 9px;border-bottom:1px solid #24324a;text-align:left;font-size:12px;vertical-align:middle}th{position:sticky;top:0;background:#17243a;color:#b8c8e2;z-index:1;font-size:11px;letter-spacing:.3px;white-space:nowrap}tbody tr:hover{background:#152239}.car{display:flex;align-items:center;gap:10px;min-width:245px}.thumb{width:68px;height:50px;object-fit:cover;border-radius:8px;background:#24324a}.car-name{font-weight:750;color:#f1f5fc;max-width:235px}.muted{color:var(--muted)}.tiny{font-size:10px;color:#95a6c1;display:block;margin-top:3px}.lot{font-variant-numeric:tabular-nums}
@@ -21,184 +22,281 @@ a{color:#a9c8ff;text-decoration:none}a:hover{text-decoration:underline}.ct-link{
 .footer{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;color:#8494af;font-size:11px;margin:14px 2px 0}
 .modal{display:none;position:fixed;inset:0;background:#020611cc;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modal-card{width:min(620px,100%);max-height:85vh;overflow:auto;background:#111d30;border:1px solid #3a4b67;border-radius:16px;padding:20px;box-shadow:0 25px 80px #0009}.modal-card h3{margin:0 0 10px}.modal-card pre{white-space:pre-wrap;word-break:break-word;background:#081321;border-radius:10px;padding:12px;color:#bcd0ed;font-size:11px;max-height:50vh;overflow:auto}
 @media(max-width:950px){main{padding:15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .stat:last-child{grid-column:span 2}}@media(max-width:520px){.brand h1{font-size:22px}.stats{gap:8px}.stat{padding:12px;min-height:84px}.stat strong{font-size:22px}.settings.open{grid-template-columns:1fr}}
-
-/* Auto Deal Scanner — accessible light theme refresh */
-:root{
- color-scheme:light;
- background:#f4f7fb;
- color:#17243a;
- --muted:#68778d;
- --line:#e1e7f0;
- --panel:#ffffff;
- --panel2:#f7f9fc;
- --blue:#2563eb;
- --green:#16845b;
- --amber:#a7650a;
- --red:#c53d49;
-}
-html,body{min-height:100%;background:#f4f7fb!important;color:#17243a!important}
-body{background:#f4f7fb!important;color:#17243a!important}
-main{color:#17243a}
-.brand h1{color:#14233b}
-.eyebrow{color:#4266a4}
-.sub,.panel p,.stat .label,.tiny,.muted,.footer{color:#68778d!important}
-.stat,.panel,.modal-card{
- background:#fff!important;
- color:#17243a!important;
- border:1px solid #e1e7f0!important;
- box-shadow:0 5px 18px rgba(31,53,85,.055);
-}
-.stat{background:#fff!important}
-.panel h2,.panel h3,.panel b,.stat strong,.car-name{color:#17243a}
-.panel-head{border-color:#e7edf5}
-button.secondary,.action-button,.action-button.secondary{
- background:#fff!important;color:#24436f!important;
- border:1px solid #d5deeb!important;
- box-shadow:0 1px 2px rgba(25,45,75,.04)
-}
-button{background:#2563eb;color:#fff}
-button:hover{filter:brightness(.97)}
-input,select,textarea,.settings input,.settings select{
- background:#fff!important;color:#17243a!important;
- border:1px solid #d5deeb!important;
-}
-input::placeholder,textarea::placeholder{color:#8a97aa!important}
-table{color:#24344d}
-th{background:#f1f5fb!important;color:#52637d!important;border-color:#e1e7f0!important}
-td{border-color:#e8edf4!important;color:#263750}
-tr:hover td{background:#f8fafd}
-.pill,.status,.neutral{background:#edf2f8!important;color:#52637d!important;border-color:#dce4ef!important}
-.warning{background:#fff7e8!important;border-color:#f0d7a5!important;color:#80520d!important}
-.info{background:#eef5ff!important;border-color:#cdddf7!important;color:#315783!important}
-.modal{background:rgba(22,35,55,.42)!important}
-.modal-card{background:#fff!important}
-a{color:#245db5}
-svg text{fill:#66758c}
-@media(max-width:760px){main{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.brand h1{font-size:23px}}
-table{min-width:1640px}.cell.market{min-width:110px}\n</style>
-<style></style>
-<style>
-/* Main dashboard — larger typography, clearer hierarchy and generous spacing */
-:root{color-scheme:light;font-size:16px}html,body{background:#f3f6fb!important;color:#17243a!important}body{font-size:15px;line-height:1.55}
-main{width:min(100%,1920px)!important;max-width:1920px!important;margin:0 auto!important;padding:30px 34px 48px!important}
-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 0 24px!important;padding:28px 30px!important;background:linear-gradient(115deg,#fff 0%,#f8fbff 70%,#edf4ff 100%)!important;border:1px solid #dfe7f2!important;border-radius:22px!important;box-shadow:0 10px 32px rgba(34,58,92,.07)!important}
-.brand{display:flex;align-items:center;gap:18px;min-width:280px}.logo{width:62px!important;height:62px!important;border-radius:18px!important;font-size:23px!important;flex:0 0 62px;box-shadow:0 9px 22px rgba(48,91,157,.18)!important}
-.eyebrow{font-size:12px!important;letter-spacing:2.2px!important;color:#4168a4!important;font-weight:850!important}.brand h1{font-size:clamp(30px,3vw,40px)!important;line-height:1.12!important;letter-spacing:-1.1px!important;margin:5px 0 7px!important;color:#15243b!important}.sub{font-size:16px!important;color:#66758b!important;line-height:1.45}
-.actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}.actions button,.actions .action-button{min-height:46px;padding:12px 17px!important;font-size:14px!important;border-radius:12px!important;font-weight:750!important}.actions button:not(.secondary){background:#245fc4!important;color:#fff!important;box-shadow:0 5px 13px rgba(37,99,235,.16)}.actions button.secondary,.actions .action-button{background:#fff!important;color:#29486f!important;border:1px solid #d6e0ed!important}
-.stats{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:16px!important;margin:0 0 24px!important}.stat{position:relative;overflow:hidden;min-height:138px!important;padding:23px 24px!important;border:1px solid #e0e7f0!important;border-radius:19px!important;background:#fff!important;box-shadow:0 7px 22px rgba(32,54,84,.055)!important}.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#8eb1eb}.stat:nth-child(2):before{background:#54a9a0}.stat:nth-child(3):before{background:#8c9fc1}.stat:nth-child(4):before{background:#b29bd8}.stat:nth-child(5):before{background:#54a77c}.stat .label{font-size:14px!important;font-weight:700;color:#66758b!important;line-height:1.35}.stat strong{font-size:clamp(30px,2.4vw,39px)!important;line-height:1.12!important;letter-spacing:-1px!important;margin-top:12px!important;color:#172a46!important;font-variant-numeric:tabular-nums}.stat small{display:block;font-size:12px!important;line-height:1.4;margin-top:8px;color:#7a8799!important}
-.panel{padding:28px!important;margin:0 0 22px!important;border:1px solid #e0e7f0!important;border-radius:22px!important;background:#fff!important;box-shadow:0 8px 26px rgba(32,54,84,.055)!important}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 20px!important;padding:0 0 17px!important;border-bottom:1px solid #e9eef5!important}.panel h2{font-size:25px!important;line-height:1.25!important;letter-spacing:-.4px!important;color:#172a46!important;margin:0 0 6px!important}.panel-head p,.panel p{font-size:15px!important;line-height:1.55!important;color:#6b788b!important;margin:0}
-.info{padding:17px 19px!important;margin:0 0 20px!important;border-radius:14px!important;background:#f0f6ff!important;border:1px solid #d7e5f7!important;color:#425875!important;font-size:14px!important;line-height:1.65!important}.info a{font-weight:750;color:#245db5!important}
-.controls{display:grid!important;grid-template-columns:minmax(260px,1.7fr) minmax(190px,1fr) minmax(190px,1fr)!important;gap:12px!important;margin:18px 0!important}.controls input,.controls select,.settings input,.settings select{width:100%;min-height:50px!important;padding:12px 15px!important;border:1px solid #d5deeb!important;border-radius:12px!important;background:#fff!important;color:#20344f!important;font-size:14px!important;box-shadow:0 1px 2px rgba(25,45,75,.03)}.controls input:focus,.controls select:focus{outline:3px solid rgba(37,99,235,.12);border-color:#82a8e8!important}
-.catalog-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 2px 13px;color:#68778d!important;font-size:13px!important;font-weight:650}.table-wrap{overflow:auto!important;border:1px solid #e1e7f0!important;border-radius:15px!important;background:#fff!important}table{width:100%;border-collapse:separate;border-spacing:0;color:#253750!important;font-size:14px!important;min-width:980px}th{position:sticky;top:0;background:#f1f5fb!important;color:#50617b!important;font-size:12px!important;font-weight:800!important;letter-spacing:.35px;text-transform:uppercase;padding:16px 14px!important;border-bottom:1px solid #dfe7f0!important;white-space:nowrap}td{padding:15px 14px!important;border-bottom:1px solid #edf1f6!important;color:#293b55!important;font-size:14px!important;vertical-align:middle}tbody tr:hover td{background:#f8fafd!important}tbody tr:last-child td{border-bottom:0}td input,td .cell{min-width:110px;min-height:42px;padding:8px 10px!important;border:1px solid #d8e1ed!important;border-radius:9px!important;background:#fff!important;color:#1f3554!important;font-size:14px!important}.empty{padding:28px!important;text-align:center;color:#718096!important;font-size:15px!important}.pill,.status{font-size:12px!important;padding:7px 11px!important;border-radius:999px!important}button{font-size:14px!important}
-@media(max-width:1180px){main{padding:22px!important}.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.actions{justify-content:flex-start}.controls{grid-template-columns:1fr 1fr!important}.controls input{grid-column:1/-1}}
-@media(max-width:700px){main{padding:12px!important}header{padding:20px!important;border-radius:17px!important;gap:18px}.brand{min-width:0}.logo{width:52px!important;height:52px!important;flex-basis:52px;font-size:19px!important}.brand h1{font-size:28px!important}.sub{font-size:14px!important}.actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.actions button,.actions .action-button{justify-content:center;text-align:center;min-height:48px;padding:10px!important;font-size:12px!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.stat{min-height:120px!important;padding:17px!important;border-radius:15px!important}.stat .label{font-size:12px!important}.stat strong{font-size:29px!important}.stat small{font-size:11px!important}.panel{padding:17px!important;border-radius:17px!important}.panel h2{font-size:20px!important}.panel-head{align-items:flex-start}.info{font-size:13px!important;padding:14px!important}.controls{display:flex!important;flex-direction:column!important}.controls input,.controls select{min-height:48px!important}.catalog-meta{font-size:12px!important}.table-wrap{margin:0 -1px}}
-
 </style>
-<style>body{background:linear-gradient(180deg,#edf3fb 0,#f6f8fc 320px,#f6f8fc 100%)!important}main{max-width:1840px!important;padding-top:26px!important}header{position:relative;overflow:hidden;background:linear-gradient(118deg,#fff 0%,#f8fbff 56%,#eaf2ff 100%)!important;border:1px solid #dce6f3!important;box-shadow:0 12px 34px rgba(32,64,108,.075)!important}header:after{content:"";position:absolute;right:-95px;top:-150px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#dceaff 0,rgba(220,234,255,0) 70%);pointer-events:none}.brand,.actions{position:relative;z-index:1}.brand h1{font-size:clamp(32px,3.2vw,43px)!important}.stats .stat{min-height:145px!important;padding:24px 25px!important;transition:transform .18s ease,box-shadow .18s ease}.stats .stat:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(32,54,84,.09)!important}.stat strong{font-size:clamp(32px,2.7vw,42px)!important}#nice-catalog-panel{padding:30px!important}#nice-catalog-panel .panel-head h2{font-size:clamp(22px,2vw,29px)!important}#nice-catalog-panel .info{border-left:4px solid #6c96d7!important;background:linear-gradient(100deg,#eef5ff,#f7faff)!important;padding:18px 20px!important}.controls{grid-template-columns:minmax(280px,2fr) minmax(190px,1fr) minmax(220px,1fr)!important}.table-wrap{box-shadow:0 4px 16px rgba(32,54,84,.035)}table{min-width:1180px!important}th{padding:17px 15px!important;font-size:11px!important}td{padding:17px 15px!important;font-size:14px!important}.car{min-width:265px}.thumb{width:82px;height:62px;border:1px solid #e4eaf2}.car-name{font-size:14px;line-height:1.35}#niceStatus{padding:12px 14px;background:#f7f9fc;border:1px solid #e7edf5;border-radius:10px;margin-top:14px}.warning{padding:18px 20px!important;border-radius:15px!important;line-height:1.65!important;font-size:14px!important}@media(max-width:900px){.controls{grid-template-columns:1fr 1fr!important}.controls input{grid-column:1/-1}}@media(max-width:700px){#nice-catalog-panel{padding:16px!important}.stats .stat{min-height:112px!important}.thumb{width:70px;height:54px}.car{min-width:235px}}</style></head>
+<style>
+#alcopa-live-panel .alcopa-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+#alcopa-live-panel input,#alcopa-live-panel select{background:#0b1525;border:1px solid #30415b;color:inherit;border-radius:8px;padding:10px;min-width:0}
+#alcopa-live-panel input{flex:1;min-width:190px}
+#alcopa-live-panel .alcopa-table{width:100%;border-collapse:collapse;min-width:680px}
+#alcopa-live-panel .alcopa-table th,#alcopa-live-panel .alcopa-table td{padding:9px;border-bottom:1px solid #26364c;text-align:left;font-size:12px;vertical-align:middle}
+#alcopa-live-panel .alcopa-table th{color:#9fb2cc;position:sticky;top:0;background:#111d30}
+#alcopa-live-panel .alcopa-table img{width:58px;height:44px;object-fit:cover;border-radius:6px}
+#alcopa-live-panel .alcopa-table a{color:#9fc5ff;text-decoration:none}
+#alcopa-live-panel .alcopa-state{font-size:11px;padding:4px 7px;border-radius:20px;background:#26364c;white-space:nowrap}
+#alcopa-live-panel .alcopa-state.sold{background:#123b30;color:#8ce0b8}
+#alcopa-live-panel .alcopa-state.unsold{background:#44272b;color:#ffb2b2}
+#alcopa-live-panel .alcopa-meta{display:flex;gap:16px;flex-wrap:wrap;color:#aab9cd;font-size:12px;margin:10px 0}
+#alcopa-live-panel .alcopa-notice{padding:10px 12px;border:1px solid #5c4a25;background:#2b2417;border-radius:9px;font-size:12px;color:#f2d7a0}
+#alcopa-live-panel .alcopa-table-wrap{overflow:auto;max-height:620px;border:1px solid #26364c;border-radius:10px}
+</style>
+<style>
+#alcopa-live-panel .alcopa-detail-toggle{border:1px solid #48658b;background:#172b46;color:#d8e8ff;padding:7px 9px;border-radius:7px;font-size:11px;cursor:pointer;white-space:nowrap}
+#alcopa-live-panel .alcopa-detail-row td{background:#0d192b;padding:13px}
+#alcopa-live-panel .alcopa-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+#alcopa-live-panel .alcopa-detail-cell{border:1px solid #293d58;border-radius:8px;padding:9px}
+#alcopa-live-panel .alcopa-detail-cell small{display:block;color:#91a6c1;font-size:10px;margin-bottom:4px}
+#alcopa-live-panel .alcopa-detail-cell b{font-size:13px;color:#e4edf9}
+#alcopa-live-panel .alcopa-detail-extra{margin-top:10px;font-size:12px;color:#b6c6da;line-height:1.6}
+#alcopa-live-panel .alcopa-detail-extra a{color:#9fc5ff}
+</style>
+</head>
 <body><main>
 <header>
  <div class="brand"><div class="logo">AD</div><div><div class="eyebrow">ENCHÈRES · NICE</div><h1>Auto Deal Scanner</h1><div class="sub">Repérer les achats rentables avant d'enchérir.</div></div></div>
- <div class="actions"><span class="action-button secondary" style="pointer-events:none">Karoto · clé serveur</span><button class="secondary" id="refreshBtn">Actualiser le catalogue</button><button id="valueBtn">Coter 20 véhicules</button></div>
+ <div class="actions"><a class="action-button secondary" href="https://www.alcopa-auction.fr/recherche" target="_blank" rel="noreferrer">Voir les enchères Alcopa ↗</a><a class="action-button secondary" href="https://www.lacentrale.fr/lacote_origine.php" target="_blank" rel="noreferrer">Cote gratuite La Centrale ↗</a><button class="secondary" id="settingsBtn">Réglages Karoto</button><button class="secondary" id="refreshBtn">Actualiser le catalogue</button><button id="valueBtn">Analyser & coter le stock</button></div>
 </header>
 <div class="stats">
  <div class="stat"><div class="label">Véhicules au catalogue</div><strong id="sCount">—</strong><small id="sPages">Chargement du catalogue</small></div>
  <div class="stat"><div class="label">Kilométrage renseigné</div><strong id="sKm">—</strong><small>Informations publiées</small></div>
  <div class="stat"><div class="label">Contrôles techniques PDF</div><strong id="sCt">—</strong><small>Rapports retrouvés</small></div>
- <div class="stat"><div class="label">Cotes Karoto disponibles</div><strong id="sVal">—</strong><small>Estimations disponibles</small></div>
- <div class="stat"><div class="label">Écarts positifs</div><strong id="sOpp">—</strong><small>Écart Karoto ≥ 1 000 €</small></div>
+ <div class="stat"><div class="label">Argus mini saisis</div><strong id="sVal">—</strong><small>Estimations disponibles</small></div>
+ <div class="stat"><div class="label">Écarts positifs</div><strong id="sOpp">—</strong><small>Marge calculée ≥ 1 000 €</small></div>
 </div>
 <section class="panel" id="nice-catalog-panel">
  <div class="panel-head"><div><h2>CAR ENCHÈRES NICE — tous les véhicules</h2><p>Le premier site de ventes aux enchères, remis au premier plan. Catalogue complet récupéré automatiquement.</p></div><span class="pill neutral" id="niceBadge">Chargement…</span></div>
- <div class="info"><b>Cotation unique : Karoto.</b> Le scanner compare la mise à prix publiée par Car Enchères Nice à une estimation du marché de l’occasion issue des annonces disponibles. Cette estimation n’est pas un prix de transaction. Vérifie le véhicule, son historique et les frais avant toute enchère. <a href="https://karoto.fr/data" target="_blank" rel="noopener">Méthodologie Karoto ↗</a></div>
+ <div class="info"><b>Lecture des prix :</b> le montant est celui publié par Car Enchères. Vérifie la fiche du lot avant de le considérer comme mise à prix ferme. <b>Argus minimum :</b> indique la valeur basse relevée sur une estimation gratuite ; le champ est mémorisé sur ton appareil. <a href="https://lajustecote.fr/" target="_blank" rel="noopener">Estimation gratuite ↗</a> · <a href="https://www.lacentrale.fr/lacote_origine.php" target="_blank" rel="noopener">La Centrale ↗</a></div>
  <div class="controls">
   <input type="search" id="niceSearch" placeholder="Rechercher marque, modèle, immatriculation, lot…">
-  <select id="niceFilter"><option value="all">Tous les véhicules</option><option value="priced">Avec prix publié</option><option value="karoto">Avec cote Karoto</option><option value="ct">Avec contrôle technique</option></select>
-  <select id="niceSort"><option value="default">Tri catalogue</option><option value="priceAsc">Prix croissant</option><option value="priceDesc">Prix décroissant</option><option value="gapDesc">Meilleur écart Karoto / prix</option><option value="name">Marque / modèle A–Z</option></select>
+  <select id="niceFilter"><option value="all">Tous les véhicules</option><option value="priced">Avec prix publié</option><option value="argus">Avec Argus minimum saisi</option><option value="ct">Avec contrôle technique</option></select>
+  <select id="niceSort"><option value="default">Tri catalogue</option><option value="priceAsc">Prix croissant</option><option value="priceDesc">Prix décroissant</option><option value="gapDesc">Meilleur écart Argus / prix</option><option value="name">Marque / modèle A–Z</option></select>
  </div>
- <div class="catalog-meta"><span id="niceCount">Chargement des véhicules…</span><span id="niceUpdated">Source : Car Enchères Nice</span></div>
- <div class="table-wrap"><table id="niceTable"><thead><tr><th>Véhicule / lot</th><th>Mise à prix</th><th>Cote Karoto (€)</th><th>Écart Karoto / mise à prix</th><th>Kilométrage</th><th>Énergie</th><th>Contrôle technique</th><th>Fiche</th></tr></thead><tbody id="niceRows"><tr><td colspan="8" class="empty">Chargement du catalogue Car Enchères Nice…</td></tr></tbody></table></div>
+ <div class="alcopa-meta"><span id="niceCount">Chargement des véhicules…</span><span id="niceUpdated">Source : Car Enchères Nice</span></div>
+ <div class="table-wrap"><table id="niceTable"><thead><tr><th>Véhicule / lot</th><th>Mise à prix</th><th>Argus minimum (€)</th><th>Écart brut</th><th>Kilométrage</th><th>Énergie</th><th>Contrôle technique</th><th>Fiche</th></tr></thead><tbody id="niceRows"><tr><td colspan="8" class="empty">Chargement du catalogue Car Enchères Nice…</td></tr></tbody></table></div>
  <div class="status" id="niceStatus">Connexion à Car Enchères Nice…</div>
 </section>
-<div class="warning"><b>À retenir :</b> l’écart affiché correspond à la cote Karoto moins la mise à prix publiée. Il est brut : frais d’enchères, réparations, transport, stockage et revente ne sont pas déduits. Un écart positif ne garantit pas une marge.</div>
+<div class="warning"><b>À vérifier avant enchère :</b> les prix affichés proviennent des fiches publiques. L’écart avec l’Argus minimum est brut, avant frais, réparations, transport et éventuels travaux. Les valeurs absentes restent non renseignées.</div><div class="panel"><div class="panel-head"><div><h2>Alcopa Auction — catalogue public via Interencheres</h2><p>Une vente Alcopa Marseille est publiée à Vitrolles le vendredi 20 novembre 2026 à 10h00. Le catalogue Interencheres affiche 321 lots et des estimations publiques. Ce sont des estimations, pas des mises à prix ni des prix d’adjudication.</p></div><a class="action-button" href="https://www.interencheres.com/vehicules/vehicule-utilitaire-et-tourisme-alcopa-auction-marseille-692531" target="_blank" rel="noreferrer">Ouvrir les 321 lots ↗</a></div><div class="alcopa-grid"><div class="alcopa-lot"><b>Lot 101 · Renault Express Van</b><strong>8 900 €</strong><small>Estimation Interencheres</small></div><div class="alcopa-lot"><b>Lot 102 · Renault Clio III Société</b><strong>200 €</strong><small>Estimation Interencheres</small></div><div class="alcopa-lot"><b>Lot 103 · Ford Puma 1.0 EcoBoost</b><strong>9 800 €</strong><small>Estimation Interencheres</small></div><div class="alcopa-lot"><b>Lot 104 · Citroën C3 BlueHDi</b><strong>6 200 €</strong><small>Estimation Interencheres</small></div><div class="alcopa-lot"><b>Lot 105 · Citroën C3 PureTech</b><strong>5 200 €</strong><small>Estimation Interencheres</small></div><div class="alcopa-lot"><b>Lot 106 · Renault Kangoo Express</b><strong>3 000 €</strong><small>Estimation Interencheres</small></div><div class="alcopa-lot"><b>Lot 107 · Renault Kangoo Express</b><strong>400 €</strong><small>Estimation Interencheres</small></div><div class="alcopa-lot"><b>Lot 108 · Peugeot 308 SW</b><strong>11 800 €</strong><small>Estimation Interencheres</small></div></div><p>Les fiches détaillées, kilométrages, dates de première mise en circulation et frais sont à consulter sur Interencheres. L’import automatique complet reste à finaliser ; les estimations ci-dessus sont clairement séparées des mises à prix.</p><p><a href="https://www.alcopa-auction.fr/recherche" target="_blank" rel="noreferrer">Catalogue officiel Alcopa ↗</a> · <a href="https://www.interencheres.com/commissaire-priseur/et-alcopa-auction-443" target="_blank" rel="noreferrer">Profil Alcopa Marseille ↗</a></p></div>
 
+<section class="panel">
+ <div class="panel-head"><div><h2>Réseau Alcopa — autres centres de vente</h2><p>Le suivi est étendu à plusieurs centres, et pas uniquement Vitrolles. Les nombres de lots sont ceux affichés par Interencheres au moment de la vérification.</p></div><span class="pill neutral">3 centres repérés</span></div>
+ <div class="alcopa-grid">
+  <div class="alcopa-lot"><b>Marseille · Vitrolles</b><strong>321 lots</strong><small>Vente annoncée le 20/11/2026 à 10h00</small><a href="https://www.interencheres.com/vehicules/vehicule-utilitaire-et-tourisme-alcopa-auction-marseille-692531" target="_blank" rel="noreferrer">Voir le catalogue ↗</a></div>
+  <div class="alcopa-lot"><b>Tours · Esvres</b><strong>312 lots</strong><small>Vente annoncée le 20/11/2026 à 09h30</small><a href="https://www.interencheres.com/vehicules/vehicules-utilitaires-et-tourisme-alcopa-auction-tours-689316" target="_blank" rel="noreferrer">Voir le catalogue ↗</a></div>
+  <div class="alcopa-lot"><b>Lyon · Saint-Priest</b><strong>383 lots</strong><small>Vente annoncée le 20/11/2026 à 09h00</small><a href="https://www.interencheres.com/commissaire-priseur/alcopa-auction-lyon-509" target="_blank" rel="noreferrer">Voir les ventes ↗</a></div>
+ </div>
+ <p><b>Important :</b> ce sont des catalogues externes accessibles. Leur nombre de lots et leur disponibilité peuvent évoluer ; les prix affichés dans ces catalogues sont des estimations, pas des mises à prix garanties.</p>
+</section>
+<section class="panel">
+ <div class="panel-head"><div><h2>Historique des adjudications Alcopa — Marseille</h2><p>Exemples de résultats de la vente du 13 novembre 2026 à Vitrolles. Les montants sont des prix adjugés affichés par Interencheres, hors frais acheteur éventuels.</p></div><a class="action-button" href="https://www.interencheres.com/vehicules/vehicule-utilitaire-et-tourisme-alcopa-auction-marseille-692530" target="_blank" rel="noreferrer">Voir les 315 lots et résultats ↗</a></div>
+ <div class="table-wrap"><table><thead><tr><th>Lot</th><th>Véhicule</th><th>Résultat publié</th></tr></thead><tbody>
+  <tr><td>102</td><td>Renault Clio IV Société</td><td>1 100 € · Adjugé en salle</td></tr>
+  <tr><td>104</td><td>Renault Clio III Société</td><td>1 900 € · Adjugé en salle</td></tr>
+  <tr><td>105</td><td>Renault Clio III Société</td><td>2 000 € · Adjugé en salle</td></tr>
+  <tr><td>106</td><td>Renault Clio III Société</td><td>1 700 € · Adjugé sur Interencheres</td></tr>
+  <tr><td>107</td><td>Renault Clio III Société</td><td>1 500 € · Adjugé en salle</td></tr>
+  <tr><td>108</td><td>Peugeot 308 SW BlueHDi</td><td>Invendu</td></tr>
+  <tr><td>109</td><td>Renault Kangoo Express</td><td>2 100 € · Adjugé en salle</td></tr>
+  <tr><td>110</td><td>Fiat Doblo Cargo</td><td>6 300 € · Adjugé en salle</td></tr>
+  <tr><td>111</td><td>Peugeot Partner Fourgon</td><td>2 000 € · Adjugé en salle</td></tr>
+  <tr><td>114</td><td>Volkswagen Caddy Van</td><td>3 900 € · Adjugé en salle</td></tr>
+  <tr><td>115</td><td>Citroën Berlingo Van</td><td>4 200 € · Adjugé sur Interencheres</td></tr>
+  <tr><td>117</td><td>Renault Trafic Fourgon</td><td>3 900 € · Adjugé en salle</td></tr>
+  <tr><td>119</td><td>Renault Trafic Fourgon</td><td>8 500 € · Adjugé en salle</td></tr>
+  <tr><td>122</td><td>Renault Master Fourgon</td><td>15 000 € · Adjugé en salle</td></tr>
+  <tr><td>123</td><td>Renault Master Fourgon</td><td>16 500 € · Adjugé en salle</td></tr>
+  <tr><td>124</td><td>Peugeot Boxer Fourgon</td><td>7 900 € · Adjugé en salle</td></tr>
+ </tbody></table></div>
+ <p class="tiny">Échantillon de résultats vérifiés, pas un historique exhaustif ni une cote de revente. Les véhicules ne sont pas nécessairement comparables (année, kilométrage, état, version et frais différents). Source : Interencheres, vente du 13/11/2026.</p>
+ <p><a href="https://adjuge.io/app/vente/interencheres/692531" target="_blank" rel="noreferrer">Consulter aussi le catalogue miroir Adjugé.io de la vente du 20/11 ↗</a></p>
+</section>
 
-
-
-
-
+<section class="panel" id="alcopa-live-panel">
+ <div class="panel-head"><div><h2>Catalogue Alcopa — import automatique</h2><p>Fiches publiques récupérées depuis le catalogue miroir Adjugé.io. Les estimations ne sont pas des mises à prix.</p></div><span class="pill neutral" id="alcopaLiveBadge">Connexion…</span></div>
+ <div class="alcopa-notice"><b>Important :</b> le prix de départ officiel n’est pas exposé dans cette source. La colonne « Estimation » est celle publiée par le catalogue. Aucun montant n’est utilisé comme mise à prix dans le calcul de marge.</div>
+ <div class="alcopa-toolbar"><select id="alcopaSale"><option value="692531">Vente à venir · 20 novembre 2026</option><option value="692530">Historique · 13 novembre 2026</option></select><input id="alcopaSearch" type="search" placeholder="Rechercher un véhicule ou un numéro de lot…"></div>
+ <div class="alcopa-meta"><span id="alcopaCount">Chargement des fiches…</span><span id="alcopaUpdated">Source : Adjugé.io / Interencheres</span></div>
+ <div class="alcopa-table-wrap"><table class="alcopa-table"><thead><tr><th>Photo</th><th>Lot</th><th>Véhicule</th><th>Estimation publiée</th><th>Résultat</th><th>Données véhicule</th><th>Fiche</th></tr></thead><tbody id="alcopaRows"><tr><td colspan="7">Chargement du catalogue…</td></tr></tbody></table></div>
+ <p class="tiny" id="alcopaAccessNote">Les fiches visibles dépendent de l’accès public de la source. Le catalogue complet reste consultable sur le site source.</p>
+</section>
+<section class="panel" id="alcopaFeeCalc">
+ <h2>Calculateur de frais Alcopa — vente Live Interencheres</h2>
+ <p>Barème issu des CGV Alcopa du 25/02/2026 : 14,4 % TTC avec minimum de 360 €, frais de vente France selon CIRANO, puis 80 € TTC de frais Live via Interencheres.</p>
+ <div class="settings">
+  <div><label for="alcopaHammerPrice">Prix d’adjudication envisagé (€)</label><input id="alcopaHammerPrice" type="number" min="0" step="50" value="3000"></div>
+  <div><label for="alcopaCirano">Garantie CIRANO indiquée sur la fiche</label><select id="alcopaCirano"><option value="no">Non / non confirmée — 140 €</option><option value="yes">Oui — 225 €</option></select></div>
+ </div>
+ <div class="alcopa-grid">
+  <div class="alcopa-lot"><small>Frais d’adjudication</small><strong id="alcopaAuctionFee">432 €</strong></div>
+  <div class="alcopa-lot"><small>Frais de vente France</small><strong id="alcopaSaleFee">140 €</strong></div>
+  <div class="alcopa-lot"><small>Frais Live Interencheres</small><strong>80 €</strong></div>
+  <div class="alcopa-lot"><small>Total frais estimés</small><strong id="alcopaTotalFee">652 €</strong></div>
+  <div class="alcopa-lot"><small>Coût d’achat estimé TTC</small><strong id="alcopaAllIn">3 652 €</strong></div>
+ </div>
+ <p class="tiny">Calcul indicatif pour une automobile achetée via Interencheres Live lors d’une vente en salle. La garantie CIRANO dépend des critères du véhicule (notamment âge, kilométrage et puissance). Vérifie les frais sur la fiche et le bordereau avant d’enchérir. Des frais particuliers peuvent s’ajouter.</p>
+ <p><a href="https://s3.eu-west-3.amazonaws.com/public-doc.alcopa-auction.fr/CGV/Alcopa-Auction_CGV_FR.pdf" target="_blank" rel="noreferrer">Lire les CGV officielles Alcopa (PDF) ↗</a></p>
+</section>
 <section class="panel">
  <h2>Règles de calcul</h2>
  <p><b>Frais Car Enchères :</b> 15,3 % TTC du prix adjugé + 285 € TTC pour les véhicules 4 roues, conformément aux CGV par défaut. Les frais peuvent varier selon la vente. <a href="https://www.car-encheres.fr/conditions-generales-de-vente/" target="_blank" rel="noreferrer">Voir les CGV</a>.</p>
  <p><b>Marge nette prévisionnelle :</b> valeur de revente estimée − prix d'adjudication − frais d'enchères − réparations − autres frais. La fiscalité, l'assurance, le transport, le stockage et les frais de revente restent à ajouter si applicables.</p>
- <p><b>Karoto :</b> estimation complémentaire du marché basée sur les prix demandés des annonces, pas sur les transactions réalisées. Source : <a href="https://karoto.fr/data" target="_blank" rel="noreferrer">Karoto (karoto.fr)</a>.</p>
+ <p><b>Cote La Centrale :</b> le champ « Cote La Centrale » est à renseigner après estimation gratuite sur le site de La Centrale. C’est une estimation de marché, pas un prix de transaction. <a href="https://www.lacentrale.fr/lacote_origine.php" target="_blank" rel="noreferrer">Accéder à la cote gratuite ↗</a>.</p><p><b>Karoto :</b> estimation complémentaire du marché basée sur les prix demandés des annonces, pas sur les transactions réalisées. Source : <a href="https://karoto.fr/data" target="_blank" rel="noreferrer">Karoto (karoto.fr)</a>.</p>
  <p><b>Contrôle technique :</b> le scanner relie le rapport PDF au véhicule via l'immatriculation présente dans ses photos. Un rapport disponible doit être lu avant toute enchère ; un PDF absent ne signifie pas que le véhicule n'a pas de contrôle technique.</p>
 </section>
 <div class="footer"><span>Auto Deal Scanner · Nice · Budget cible 15 000 € · Marge minimale 1 000 €</span><span id="updated">—</span></div>
 </main>
 <div class="modal" id="modal"><div class="modal-card"><div class="panel-head"><h3 id="modalTitle">Détail du véhicule</h3><button class="secondary" id="closeModal">Fermer</button></div><div id="modalBody"></div></div></div>
-
-
 <script>
 (function(){
-const $=id=>document.getElementById(id),rows=$("niceRows"),search=$("niceSearch"),filter=$("niceFilter"),sort=$("niceSort");
-let vehicles=[],market={};
-try{market=JSON.parse(localStorage.getItem("ads-nice-karoto-v1")||"{}");}catch(e){}
-
-const euro=n=>Number(n).toLocaleString("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+const $=id=>document.getElementById(id);
+let cars=[],details={},edits={},valuations={},apiKey="";
+try{edits=JSON.parse(localStorage.getItem("ads-edits-v2")||"{}");details=JSON.parse(localStorage.getItem("ads-details-v2")||"{}");valuations=JSON.parse(localStorage.getItem("ads-valuations-v2")||"{}");apiKey=localStorage.getItem("ads-karoto-key")||"";}catch(e){}
+const eur=n=>Number(n||0).toLocaleString("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const km=v=>v==null||v===""?"—":String(v).includes("km")?v:Number(v).toLocaleString("fr-FR")+" km";
-function updateStats(data={}){const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};set("sCount",vehicles.length);set("sKm",data.stats?.mileageKnown??vehicles.filter(v=>v.km).length);set("sCt",data.stats?.ctAvailable??vehicles.filter(v=>v.ctUrl).length);set("sVal",Object.values(market).filter(x=>Number(x?.estimate_eur)>0).length);set("sOpp",vehicles.filter(v=>Number(market[v.id]?.estimate_eur)>0&&Number(market[v.id].estimate_eur)-Number(v.price||0)>=1000).length);const a=$("sVal")?.parentElement.querySelector("small");if(a)a.textContent="Estimations Karoto enregistrées";const b=$("sOpp")?.parentElement.querySelector("small");if(b)b.textContent="Écart brut ≥ 1 000 €, avant frais";if(data.pagesChecked){const p=$("sPages");if(p)p.textContent=data.pagesChecked+" page(s) consultée(s)";}}
-function render(){const q=(search.value||"").toLowerCase().trim();let list=vehicles.filter(v=>!q||[v.name,v.plate,v.lot,v.dossier].some(x=>String(x||"").toLowerCase().includes(q)));if(filter.value==="priced")list=list.filter(v=>Number(v.price)>0);if(filter.value==="karoto")list=list.filter(v=>Number(market[v.id]?.estimate_eur)>0);if(filter.value==="ct")list=list.filter(v=>v.ctUrl);if(sort.value==="priceAsc")list.sort((a,b)=>(Number(a.price)||Infinity)-(Number(b.price)||Infinity));if(sort.value==="priceDesc")list.sort((a,b)=>(Number(b.price)||0)-(Number(a.price)||0));if(sort.value==="name")list.sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr"));if(sort.value==="gapDesc")list.sort((a,b)=>((Number(market[b.id]?.estimate_eur)||0)-(Number(b.price)||0))-((Number(market[a.id]?.estimate_eur)||0)-(Number(a.price)||0)));$("niceCount").textContent=list.length+" véhicule(s) affiché(s) sur "+vehicles.length+" récupéré(s)";if(!list.length){rows.innerHTML='<tr><td colspan="9" class="empty">Aucun véhicule correspondant.</td></tr>';return;}rows.innerHTML=list.map(v=>{const price=Number(v.price)>0?euro(v.price):"Non publié";const m=Number(market[v.id]?.estimate_eur)>0?Number(market[v.id].estimate_eur):null;const gap=m!==null&&Number(v.price)>0?m-Number(v.price):null;const gapHtml=gap===null?'<span class="muted">—</span>':'<b class="pill '+(gap>=1000?'good':gap>=0?'neutral':'bad')+'">'+(gap>0?"+":"")+euro(gap)+'</b>';const marketHtml=m===null?'<span class="muted">À coter</span>':'<b>'+euro(m)+'</b><small class="tiny">Karoto · '+esc(market[v.id].precision||"précision non indiquée")+(market[v.id].reliable===false?' · fiabilité limitée':'')+'</small>';const lot=v.lot?"Lot "+esc(v.lot):"Dossier "+esc(v.dossier||"—");return '<tr><td><div class="car">'+(v.image?'<img class="thumb" loading="lazy" src="'+esc(v.image)+'" alt="">':'')+'<div><div class="car-name">'+esc(v.name)+'</div><small class="muted">'+lot+(v.plate?' · '+esc(v.plate):"")+'</small></div></div></td><td><b>'+price+'</b><small class="tiny">Source Car Enchères</small></td><td>'+marketHtml+'</td><td>'+gapHtml+'</td><td>'+km(v.km)+'</td><td>'+esc(v.fuel||"—")+'</td><td>'+(v.ctUrl?'<a class="ct-link" href="'+esc(v.ctUrl)+'" target="_blank" rel="noopener">Ouvrir PDF CT ↗</a>':"Non trouvé")+'</td><td><a href="'+esc(v.url)+'" target="_blank" rel="noopener">Annonce ↗</a></td></tr>';}).join("");}
-
-search.addEventListener("input",render);filter.addEventListener("change",render);sort.addEventListener("change",render);
-function closeModal(){$("modal").classList.remove("open");}
-async function runValuation(){
- if(!vehicles.length)return;
- const btn=$("valueBtn"),old=btn.textContent;
- btn.disabled=true;btn.textContent="Préparation des fiches…";
- const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- const fuelCode=value=>{const s=String(value||"").toLowerCase();if(/diesel|gazole/.test(s))return "diesel";if(/plug|rechargeable|phev/.test(s))return "hybride_rechargeable";if(/hybr|hybrid/.test(s))return "hybride";if(/elect|élect|ev|100%/.test(s))return "electrique";if(/gpl/.test(s))return "gpl";if(/ethanol|e85/.test(s))return "ethanol";if(/gnv|cng/.test(s))return "gnv";if(/hydrog/.test(s))return "hydrogene";if(/essence|benzine|petrol/.test(s))return "essence";return "";};
- let success=0,failed=0,skipped=0;
- try{
-  const enriched=[];
-  for(let i=0;i<vehicles.length;i+=20){
-   $("niceStatus").textContent="Lecture des fiches Car Enchères : "+Math.min(i+20,vehicles.length)+"/"+vehicles.length+"…";
-   const response=await fetch("/api/enrich",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({vehicles:vehicles.slice(i,i+20)})});
-   const data=await response.json();if(!response.ok)throw new Error(data.error||"Erreur d’enrichissement");
-   enriched.push(...(data.results||[]));
-  }
-  const ready=enriched.filter(v=>v.make&&v.model&&Number.isInteger(Number(v.year))&&Number.isInteger(Number(v.mileage_km)));
-  const pending=ready.filter(v=>!market[v.id]);
-  if(!pending.length){$("niceStatus").textContent="Aucun véhicule supplémentaire exploitable à coter. "+(enriched.length-ready.length)+" fiche(s) sans année ou kilométrage.";return;}
-  const batch=pending.slice(0,20);
-  if(!window.confirm("L’enrichissement a trouvé "+ready.length+" véhicule(s) cotables. Demander maintenant "+batch.length+" cote(s) Karoto ? Chaque cote consomme 1 requête du quota. Limite Karoto : 10 requêtes/minute."))return;
-  btn.textContent="Cotation Karoto…";
-  for(let i=0;i<batch.length;i++){
-   const v=batch[i];$("niceStatus").textContent="Cotation Karoto "+(i+1)+"/"+batch.length+" · "+(v.name||v.make+" "+v.model);
-   const params=new URLSearchParams({make:String(v.make),model:String(v.model),year:String(Number(v.year)),mileage_km:String(Number(v.mileage_km)),lang:"fr"});
-   if(Number(v.month)>=1&&Number(v.month)<=12)params.set("month",String(Number(v.month)));
-   const fuel=fuelCode(v.fuel);if(fuel)params.set("fuel",fuel);
-   if(v.gearbox)params.set("gearbox",/auto/i.test(v.gearbox)?"automatique":"manuelle");
-   if(Number(v.power_hp)>0)params.set("power_hp",String(Number(v.power_hp)));
-   try{
-    const response=await fetch("/api/valuation?"+params.toString(),{cache:"no-store"}),payload=await response.json();
-    if(!response.ok)throw new Error(payload.error||("HTTP "+response.status));
-    const result=payload.data||payload,france=result.france||{},estimate=Number(france.estimate_eur);
-    if(estimate>0){market[v.id]={estimate_eur:estimate,range_eur:france.range_eur||null,precision:result.precision||"non précisée",reliable:result.reliable!==false,listings_analysed:result.listings_analysed||0,comparable_listings:france.comparable_listings??null,dealer_buyback:france.dealer_buyback||null,updatedAt:new Date().toISOString(),source:"Karoto"};success++;}
-    else{market[v.id]={estimate_eur:null,precision:result.precision||"indicative",reliable:false,message:result.message||"Pas assez d'annonces comparables",updatedAt:new Date().toISOString(),source:"Karoto"};failed++;}
-   }catch(error){failed++;$("niceStatus").textContent="Karoto : "+error.message;if(/quota|trial_exhausted|plan_required|429/i.test(error.message))break;}
-   localStorage.setItem("ads-nice-karoto-v1",JSON.stringify(market));render();updateStats();
-   if(i<batch.length-1)await sleep(6200);
-  }
-  $("niceStatus").textContent="Karoto : "+success+" cote(s) obtenue(s), "+failed+" sans estimation exploitable, "+skipped+" fiche(s) incomplète(s). "+Math.max(0,pending.length-batch.length)+" véhicule(s) restant(s) cotable(s). Cotes enregistrées dans ce navigateur.";
-  loadKarotoUsage();
- }catch(error){$("niceStatus").textContent="Cotation interrompue : "+error.message;}
- finally{btn.disabled=false;btn.textContent=old;}
-}
-async function loadKarotoUsage(){try{const r=await fetch("/api/usage",{cache:"no-store"}),p=await r.json();if(!r.ok)throw new Error(p.error||"Quota indisponible");const u=p.data||p;const left=u.requests_remaining;const label=left==null?"Quota Karoto consulté":"Karoto · "+left+" requête(s) restante(s) · "+(u.rate_limit_per_minute||10)+"/min";const chip=document.querySelector(".actions .action-button");if(chip)chip.textContent=label;}catch(e){const chip=document.querySelector(".actions .action-button");if(chip)chip.textContent="Karoto · quota indisponible";}}
-$("valueBtn")?.addEventListener("click",runValuation);
-async function load(){$("niceStatus").textContent="Actualisation du catalogue Car Enchères Nice…";$("niceBadge").textContent="Chargement…";rows.innerHTML='<tr><td colspan="9" class="empty">Récupération des véhicules…</td></tr>';try{const r=await fetch("/api/catalog",{cache:"no-store"}),data=await r.json();if(!r.ok)throw new Error(data.error||"Erreur du catalogue");vehicles=data.vehicles||[];render();$("niceBadge").textContent="Nice · "+vehicles.length+" véhicules";$("niceStatus").textContent="Source : "+(data.source||"Car Enchères Nice")+" · Prix publiés à confirmer sur les fiches officielles.";$("niceUpdated").textContent="Actualisé : "+(data.checkedAt?new Date(data.checkedAt).toLocaleString("fr-FR"):"date non communiquée");updateStats(data);}catch(e){$("niceBadge").textContent="Erreur";$("niceStatus").textContent="Chargement impossible : "+e.message;rows.innerHTML='<tr><td colspan="9" class="empty">'+esc(e.message)+'</td></tr>';}}
-$("refreshBtn")?.addEventListener("click",load);load();loadKarotoUsage();
+const num=v=>{const n=Number(String(v??"").replace(",", "."));return Number.isFinite(n)?n:0;};
+function calc(c){const e=edits[c.id]||{},v=valuations[c.id]||{},buy=num(e.buy!==undefined&&String(e.buy).trim()!==""?e.buy:0),market=num(e.market!==undefined?e.market:v.estimate),repair=num(e.repair),extra=num(e.extra),fees=buy>0?buy*.153+285:0,margin=market>0&&buy>0?market-buy-fees-repair-extra:null,max=market>0?(market-repair-extra-1285)/1.153:null;return{buy,market,repair,extra,fees,margin,max,argus:num(e.argus)};}
+function persist(){try{localStorage.setItem("ads-edits-v2",JSON.stringify(edits));localStorage.setItem("ads-details-v2",JSON.stringify(details));localStorage.setItem("ads-valuations-v2",JSON.stringify(valuations));}catch(e){}}
+function setEdit(id,k,v){edits[id]=Object.assign({},edits[id]||{},{[k]:v});persist();render();}
+function field(c,k,value,cls){return '<input class="cell '+(cls||"")+'" type="number" min="0" step="1" placeholder="—" value="'+(value?esc(value):"")+'" data-id="'+esc(c.id)+'" data-key="'+k+'" onchange="setEdit(this.dataset.id,this.dataset.key,this.value)">';}
+function render(){
+  const q=(search.value||"").toLowerCase().trim();
+  const list=current.filter(x=>!q||String(x.lotNo).includes(q)||x.name.toLowerCase().includes(q));
+  count.textContent=list.length+" fiche(s) affichée(s) sur "+current.length+" récupérée(s)";
+  if(!list.length){rows.innerHTML='<tr><td colspan="7">Aucun véhicule correspondant.</td></tr>';return;}
+  rows.innerHTML=list.map(x=>{
+   const cls=x.status==="Adjugé"?"sold":x.status==="Invendu"?"unsold":"";
+   const result=x.status==="Adjugé"?money(x.adjudication):x.status;
+   const id=x.interencheresLotId||"";
+   return '<tr><td>'+(x.image?'<img loading="lazy" src="'+esc(x.image)+'" alt="">':'—')+'</td><td>'+esc(x.lotNo)+'</td><td><b>'+esc(x.name)+'</b></td><td>'+money(x.estimate)+'</td><td><span class="alcopa-state '+cls+'">'+esc(result)+'</span></td><td>'+(id?'<button type="button" class="alcopa-detail-toggle" data-detail-id="'+esc(id)+'">Voir détails</button>':'—')+'</td><td><a href="'+esc(x.lotUrl||"#")+'" target="_blank" rel="noopener">Ouvrir ↗</a></td></tr>';
+  }).join("");
+ }
+ const detailCache={};
+ function detailCell(label,value){return '<div class="alcopa-detail-cell"><small>'+esc(label)+'</small><b>'+esc(value||"Non communiqué")+'</b></div>';}
+ function showDetailRow(id,htmlContent){
+  const existing=document.getElementById("alcopa-detail-"+id);
+  if(existing)existing.remove();
+  const source=rows.querySelector('[data-detail-id="'+id+'"]');
+  if(!source)return;
+  const tr=document.createElement("tr");tr.id="alcopa-detail-"+id;tr.className="alcopa-detail-row";
+  tr.innerHTML='<td colspan="7">'+htmlContent+'</td>';
+  source.closest("tr").insertAdjacentElement("afterend",tr);
+ }
+ async function openDetail(id,button){
+  const old=document.getElementById("alcopa-detail-"+id);
+  if(old){old.remove();button.textContent="Voir détails";return;}
+  button.textContent="Chargement…";button.disabled=true;
+  showDetailRow(id,'<div class="tiny">Récupération des informations techniques de la fiche publique…</div>');
+  try{
+   let d=detailCache[id];
+   if(!d){
+    const r=await fetch("/api/alcopa-lot?id="+encodeURIComponent(id),{cache:"no-store"});
+    d=await r.json();if(!r.ok)throw new Error(d.error||"Source indisponible");
+    detailCache[id]=d;
+   }
+   const cells=[
+    detailCell("Mise en circulation",d.firstRegistration),
+    detailCell("Kilométrage",d.mileageKm!=null?Number(d.mileageKm).toLocaleString("fr-FR")+" km":null),
+    detailCell("Énergie",d.fuel),
+    detailCell("Boîte",d.gearbox),
+    detailCell("Puissance fiscale",d.fiscalPower),
+    detailCell("Genre",d.bodyType),
+    detailCell("Places",d.seats),
+    detailCell("Cylindrée",d.engineSize),
+    detailCell("Couleur",d.color)
+   ].join("");
+   const range=d.marketRange?'<div><b>Comparaison indicative :</b> '+money(d.marketRange.low)+' à '+money(d.marketRange.high)+' · '+esc(d.marketRange.sample||"échantillon non précisé")+'</div>':"";
+   const comps=(d.similarSales||[]).length?'<div><b>Ventes comparables publiées :</b><ul>'+d.similarSales.map(s=>'<li>'+esc(s.name)+' — '+esc(s.price)+' · '+esc(s.date)+'</li>').join("")+'</ul></div>':"";
+   const docs=d.ctUrl?'<a href="'+esc(d.ctUrl)+'" target="_blank" rel="noopener">Ouvrir le document CT ↗</a>':(d.ctMention?"Contrôle technique mentionné : ouvrir la fiche source pour consulter le document.":"Aucun document CT identifié dans la page publique.");
+   const links='<div>Contrôle technique : '+docs+'</div><div><a href="'+esc(d.sourceUrl)+'" target="_blank" rel="noopener">Fiche détaillée source ↗</a>'+(d.interencheresUrl?' · <a href="'+esc(d.interencheresUrl)+'" target="_blank" rel="noopener">Fiche Interencheres ↗</a>':"")+'</div>';
+   const extra='<div class="alcopa-detail-extra">'+range+comps+'<div>'+esc(d.description||"")+'</div><div>'+links+'</div><div class="tiny">Données extraites de la fiche publique Adjugé.io. L’absence de document détecté ne signifie pas que le véhicule n’a pas de contrôle technique.</div></div>';
+   showDetailRow(id,'<div class="alcopa-detail-grid">'+cells+'</div>'+extra);
+   button.textContent="Masquer détails";
+  }catch(e){
+   showDetailRow(id,'<div class="alcopa-detail-extra">Détails indisponibles : '+esc(e.message)+'</div>');
+   button.textContent="Réessayer";
+  }finally{button.disabled=false;}
+ }
+ rows.addEventListener("click",function(ev){
+  const button=ev.target.closest("[data-detail-id]");
+  if(button)openDetail(button.dataset.detailId,button);
+ });
+ async function load(){
+  badge.textContent="Actualisation…";rows.innerHTML='<tr><td colspan="7">Récupération des lots publics…</td></tr>';
+  try{
+   const r=await fetch("/api/alcopa?saleId="+encodeURIComponent(sale.value),{cache:"no-store"});
+   const data=await r.json();if(!r.ok)throw new Error(data.error||"Erreur source");
+   current=data.lots||[];render();
+   badge.textContent="Source connectée";
+   const total=data.totalLots||data.visibleLots;
+   count.textContent=current.length+" fiche(s) publiques sur "+(total||current.length)+" lots annoncés";
+   access.textContent=data.lockedMessage?data.lockedMessage+" Les lots masqués par la source ne sont pas importés.":"La source a livré "+current.length+" fiches publiques. Le catalogue complet peut en contenir davantage.";
+   document.getElementById("alcopaUpdated").textContent=data.title+" · Source : Adjugé.io";
+  }catch(e){badge.textContent="Source indisponible";rows.innerHTML='<tr><td colspan="7">Impossible de charger le catalogue : '+esc(e.message)+'</td></tr>';count.textContent="Erreur de chargement";}
+ }
+ sale.addEventListener("change",load);search.addEventListener("input",render);load();
 })();
 </script>
-</body></html><script async data-explicit-opt-in="true" data-deployment-id="dpl_JDTdrMVWeppU9bWqTMFFGUoq716d" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
+<script>
+(function(){
+ const bid=document.getElementById("alcopaHammerPrice"),cirano=document.getElementById("alcopaCirano");
+ if(!bid||!cirano)return;
+ const fmt=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+ function update(){
+  const hammer=Math.max(0,Number(bid.value)||0);
+  const auction=Math.max(hammer*0.144,360);
+  const sale=cirano.value==="yes"?225:140;
+  const live=80,total=auction+sale+live;
+  document.getElementById("alcopaAuctionFee").textContent=fmt(auction);
+  document.getElementById("alcopaSaleFee").textContent=fmt(sale);
+  document.getElementById("alcopaTotalFee").textContent=fmt(total);
+  document.getElementById("alcopaAllIn").textContent=fmt(hammer+total);
+ }
+ bid.addEventListener("input",update);cirano.addEventListener("change",update);update();
+})();
+</script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id),rows=$("niceRows"),search=$("niceSearch"),filter=$("niceFilter"),sort=$("niceSort");
+ let vehicles=[],argus={};try{argus=JSON.parse(localStorage.getItem("ads-nice-argus-min-v1")||"{}");}catch(e){}
+ const euro=n=>Number(n).toLocaleString("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const km=v=>v==null||v===""?"—":String(v).includes("km")?v:Number(v).toLocaleString("fr-FR")+" km";
+ function render(){
+  const q=(search.value||"").toLowerCase().trim();
+  let list=vehicles.filter(v=>!q||[v.name,v.plate,v.lot,v.dossier].some(x=>String(x||"").toLowerCase().includes(q)));
+  if(filter.value==="priced")list=list.filter(v=>Number(v.price)>0);
+  if(filter.value==="argus")list=list.filter(v=>Number(argus[v.id])>0);
+  if(filter.value==="ct")list=list.filter(v=>v.ctUrl);
+  if(sort.value==="priceAsc")list.sort((a,b)=>(Number(a.price)||Infinity)-(Number(b.price)||Infinity));
+  if(sort.value==="priceDesc")list.sort((a,b)=>(Number(b.price)||0)-(Number(a.price)||0));
+  if(sort.value==="name")list.sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr"));
+  if(sort.value==="gapDesc")list.sort((a,b)=>((Number(argus[b.id])||0)-(Number(b.price)||0))-((Number(argus[a.id])||0)-(Number(a.price)||0)));
+  $("niceCount").textContent=list.length+" véhicule(s) affiché(s) sur "+vehicles.length+" récupéré(s)";
+  if(!list.length){rows.innerHTML='<tr><td colspan="8" class="empty">Aucun véhicule correspondant.</td></tr>';return;}
+  rows.innerHTML=list.map(v=>{
+   const price=Number(v.price)>0?euro(v.price):"Non publié",a=Number(argus[v.id])>0?Number(argus[v.id]):"";
+   const gap=a!==""&&Number(v.price)>0?Number(a)-Number(v.price):null;
+   const gapHtml=gap===null?'<span class="muted">—</span>':'<b class="pill '+(gap>=0?'good':'bad')+'">'+(gap>0?"+":"")+euro(gap)+'</b>';
+   const lot=v.lot?"Lot "+esc(v.lot):"Dossier "+esc(v.dossier||"—");
+   return '<tr><td><div class="car">'+(v.image?'<img class="thumb" loading="lazy" src="'+esc(v.image)+'" alt="">':'')+'<div><div class="car-name">'+esc(v.name)+'</div><small class="muted">'+lot+(v.plate?' · '+esc(v.plate):"")+'</small></div></div></td><td><b>'+price+'</b><small class="tiny">Source Car Enchères</small></td><td><input class="cell market" type="number" min="0" step="50" placeholder="Argus mini" value="'+(a===""?"":esc(a))+'" data-argus="'+esc(v.id)+'" aria-label="Argus minimum '+esc(v.name)+'"></td><td>'+gapHtml+'</td><td>'+km(v.km)+'</td><td>'+esc(v.fuel||"—")+'</td><td>'+(v.ctUrl?'<a class="ct-link" href="'+esc(v.ctUrl)+'" target="_blank" rel="noopener">Ouvrir PDF CT ↗</a>':"Non trouvé")+'</td><td><a href="'+esc(v.url)+'" target="_blank" rel="noopener">Annonce ↗</a><small class="tiny"><a href="https://lajustecote.fr/" target="_blank" rel="noopener">Cote gratuite ↗</a></small></td></tr>';
+  }).join("");
+ }
+ rows.addEventListener("change",e=>{const input=e.target.closest("[data-argus]");if(!input)return;const value=input.value.trim();if(value==="")delete argus[input.dataset.argus];else argus[input.dataset.argus]=Number(value);try{localStorage.setItem("ads-nice-argus-min-v1",JSON.stringify(argus));}catch(e){}render();});
+ search.addEventListener("input",render);filter.addEventListener("change",render);sort.addEventListener("change",render);
+ async function load(){
+  $("niceStatus").textContent="Actualisation du catalogue Car Enchères Nice…";$("niceBadge").textContent="Chargement…";
+  rows.innerHTML='<tr><td colspan="8" class="empty">Récupération des véhicules…</td></tr>';
+  try{
+   const r=await fetch("/api/catalog",{cache:"no-store"}),data=await r.json();if(!r.ok)throw new Error(data.error||"Erreur du catalogue");
+   vehicles=data.vehicles||[];render();$("niceBadge").textContent="Nice · "+vehicles.length+" véhicules";
+   $("niceStatus").textContent="Source : "+(data.source||"Car Enchères Nice")+" · Prix publiés à confirmer sur les fiches officielles.";
+   $("niceUpdated").textContent="Actualisé : "+(data.checkedAt?new Date(data.checkedAt).toLocaleString("fr-FR"):"date non communiquée");
+   const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
+   set("sCount",vehicles.length);set("sKm",data.stats?.mileageKnown??vehicles.filter(v=>v.km).length);set("sCt",data.stats?.ctAvailable??vehicles.filter(v=>v.ctUrl).length);set("sVal",Object.keys(argus).length);set("sOpp",vehicles.filter(v=>Number(argus[v.id])>Number(v.price||0)).length);
+   const valSmall=$("sVal")?.parentElement.querySelector("small");if(valSmall)valSmall.textContent="Argus minimum saisi";
+   const oppSmall=$("sOpp")?.parentElement.querySelector("small");if(oppSmall)oppSmall.textContent="Argus mini supérieur au prix publié";
+   const pages=$("sPages");if(pages)pages.textContent=(data.pagesChecked||"—")+" page(s) consultée(s)";
+  }catch(e){$("niceBadge").textContent="Erreur";$("niceStatus").textContent="Chargement impossible : "+e.message;rows.innerHTML='<tr><td colspan="8" class="empty">'+esc(e.message)+'</td></tr>';}
+ }
+ $("refreshBtn")?.addEventListener("click",load);load();
+})();
+</script>
+</body></html>
