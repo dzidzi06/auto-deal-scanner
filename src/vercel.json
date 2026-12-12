@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/catalog",
+      "destination": "https://auto-deal-scanner-flevual0u-belgasmiramzi-1400.vercel.app/api/catalog"
+    },
+    {
+      "source": "/api/enrich",
+      "destination": "https://auto-deal-scanner-flevual0u-belgasmiramzi-1400.vercel.app/api/enrich"
+    }
+  ]
+}
