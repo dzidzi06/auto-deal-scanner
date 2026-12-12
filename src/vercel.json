@@ -1,12 +1,1 @@
-{
-  "rewrites": [
-    {
-      "source": "/api/catalog",
-      "destination": "https://auto-deal-scanner-flevual0u-belgasmiramzi-1400.vercel.app/api/catalog"
-    },
-    {
-      "source": "/api/enrich",
-      "destination": "https://auto-deal-scanner-flevual0u-belgasmiramzi-1400.vercel.app/api/enrich"
-    }
-  ]
-}
+{"rewrites":[{"source":"/api/catalog","destination":"https://auto-deal-scanner-flevual0u-belgasmiramzi-1400.vercel.app/api/catalog"},{"source":"/api/enrich","destination":"https://auto-deal-scanner-flevual0u-belgasmiramzi-1400.vercel.app/api/enrich"},{"source":"/api/valuation","destination":"https://auto-deal-scanner-flevual0u-belgasmiramzi-1400.vercel.app/api/valuation"},{"source":"/api/alcopa","destination":"https://auto-deal-scanner-eerqn73cb-belgasmiramzi-1400.vercel.app/api/alcopa"},{"source":"/api/alcopa-lot","destination":"https://auto-deal-scanner-eerqn73cb-belgasmiramzi-1400.vercel.app/api/alcopa-lot"}]}
